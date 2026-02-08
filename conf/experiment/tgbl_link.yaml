@@ -1,0 +1,9 @@
+# @package _global_
+# Sweep for link prediction evaluation on tgbl-flight dataset.
+# Usage: python pipelines/evaluate_link_prediction.py -m +experiment=tgbl_link
+
+hydra:
+  sweeper:
+    params:
+      data: tgbl_flight
+      data.tau: 2, 3, 4

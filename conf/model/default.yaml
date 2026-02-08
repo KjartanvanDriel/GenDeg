@@ -1,0 +1,31 @@
+# Model Configuration
+type: RealNVP
+
+# Main model (normalizing flow)
+main_model:
+  dimension_multiplier: 8
+  input_dimension: ${input_dim:${data.tau},${data.num_classes}}
+  context_dimension: ${context_dim:${data.tau},${data.num_classes}}
+  hidden_dimension: ${mul:${model.main_model.dimension_multiplier},${model.main_model.input_dimension}}
+  num_flows: 6
+  num_hidden_layers: 2
+  dropout_rate: 0.0
+  logistic: true
+  logistic_epsilon: 1e-6
+
+# Dequantizer
+dequantizer:
+  dimension_multiplier: 8
+  hidden_dimension: ${mul:${model.dequantizer.dimension_multiplier},${model.main_model.input_dimension}}
+  num_flows: 4
+  num_hidden_layers: 2
+
+# Context network
+context_net:
+  dimension_multiplier: 8
+  num_harmonics: 2
+  date_period: null  # Optional period for time features
+  dropout_rate_classes: 0.0
+
+# Regularization
+l2_regularization: 0.0

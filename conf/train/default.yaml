@@ -1,0 +1,19 @@
+# Training Configuration
+
+# Optimizer
+learning_rate: 1e-3
+weight_decay: 0.0
+
+# Batch & epochs
+batch_size: 300
+num_epochs: 20
+
+# Data split
+train_fraction: 0.8
+
+# Gradient clipping
+max_grad_norm: 1.0
+
+# Numerical stability
+epsilon: 1e-8
+clamping_min: 1e-6

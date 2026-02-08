@@ -1,0 +1,9 @@
+# @package _global_
+# This sweep applies to both train and network construction sweeps.
+# Usage: python *.py -m +experiment=main_sweep
+
+hydra:
+  sweeper:
+    params:
+      data: tgbl_flight
+      data.tau: 2, 3

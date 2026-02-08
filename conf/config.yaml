@@ -1,0 +1,21 @@
+# Temporal Patterns - Main Hydra Configuration
+# Override defaults via CLI: python train.py data=tgbl_flight train.learning_rate=0.001
+
+defaults:
+  - data: tgbl_flight
+  - model: default
+  - train: default
+  - network: default
+  - paths: default
+  - logging: wandb
+  - evaluation: link_prediction
+  - _self_
+
+# Global settings
+seed: 42
+device: auto  # Options: "auto", "cuda", "cpu". Auto detects GPU availability.
+
+# Derived dimensions (computed via custom resolvers)
+# Requires: from generalized_degrees.config.hydra_resolvers import register_resolvers
+# input_dimension: ${input_dim:${tau},${num_classes}}
+# context_dimension: ${context_dim:${tau},${num_classes}}

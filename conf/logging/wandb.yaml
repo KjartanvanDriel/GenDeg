@@ -1,0 +1,25 @@
+# Weights & Biases Logging Configuration
+backend: wandb
+
+wandb:
+  enabled: true
+  project_prefix: gamma_degree
+  # Project name pattern: {project_prefix}__{data.name}__tau_{tau}__num_classes_{data.num_classes}
+  entity: null  # Optional: your wandb team/username
+
+  # What to log
+  log_model: true
+  log_gradients: false
+
+# Metrics to track
+metrics:
+  - train_loss
+  - test_loss
+  - test_nf_loss
+  - test_pi_loss
+  - epoch
+
+# Console logging
+console:
+  level: INFO
+  verbose_interval: 5

@@ -1,0 +1,29 @@
+# Paths Configuration
+# Use Hydra interpolation: ${paths.data_root}/${data.name}/
+
+data_root: data
+
+# Dataset-specific paths (resolved with data.name)
+datasets:
+  tgbl-flight: tgbl-flight-v2
+
+# Output directories
+output_root: output
+synthetic_networks: ${paths.output_root}/synthetic_net
+models: ${paths.output_root}/gamma_degrees/models
+ratios: ${paths.output_root}/new_ratios
+
+## For the main figure
+jaccard_index: ${paths.output_root}/main_figure/jaccard_index
+network_size: ${paths.output_root}/main_figure/network_size
+death_rates: ${paths.output_root}/main_figure/death_rates
+degree_distributions: ${paths.output_root}/main_figure/degree_distributions
+paper_figures: ${paths.output_root}/main_figure/paper_figures
+
+
+diagnosis: ${paths.output_root}/diagnosis
+
+
+
+# ETN extraction output subdirectory
+etns_output: etns_out

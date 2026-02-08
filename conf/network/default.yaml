@@ -1,0 +1,26 @@
+# Network Construction Configuration
+
+# Temporal parameters
+num_transitions: 4
+use_date_context: false
+
+# Starting date for network construction (uses data.date_range[1] by default)
+date: null  # Override to set specific start date
+
+# Model run ID to load (null = use latest)
+modelId: null
+
+# Sampling
+num_runs: 1
+
+# Temporal configuration model
+tcm:
+  J: 5.0           # Edge persistence parameter
+  damping: 0.9
+  epsilon: 1e-4
+  num_chunks: 100
+
+# Gumbel-softmax (for edge partition)
+gumbel:
+  temperature: 1.0
+  temperature_decay: 0.99

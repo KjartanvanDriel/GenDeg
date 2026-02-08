@@ -1,0 +1,39 @@
+# TGBL-Flight Dataset Configuration
+name: tgbl-flight
+
+# Data files
+weights_file: tgbl-flight_edgelist_v2.parquet
+nodes_file: airport_node_feat_v2.parquet
+
+# Column mappings
+link_columns:
+  source: src
+  target: dst
+  timestamp: timestamp
+
+node_columns:
+  id: airport_code
+  attribute: type
+
+# Time configuration (UNIX timestamps)
+delta_date: 86400  # 1 day in seconds
+training_length: 36288000 # 7 days in seconds (7 * 60 * 86400)
+training_start: 1546300800 # 17897 * 86400
+#date_range: [18300, 18960] # [ 1546300800,1546905600] #1582588800 ] # [training_start, training_start + training_length]
+date_range: [18950, 18960] # [ 1546300800,1546905600] #1582588800 ] # [training_start, training_start + training_length]
+
+# Training window defaults
+
+# Classes (num_classes is derived automatically via resolver)
+classes: ["ALL"]
+tau: 2
+num_classes: ${len:${data.classes}}
+
+# ETN extraction settings
+etns_chunk_size: 1000
+etns_direction: in
+
+etns_date_range: null
+
+train:
+  batch_size: 300

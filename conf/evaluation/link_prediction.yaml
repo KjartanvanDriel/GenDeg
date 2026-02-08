@@ -1,0 +1,15 @@
+# Link Prediction Evaluation Config
+n_trials: 10           # Number of MC samples for probability estimation
+chunk_size: 10000      # Batch size for inference
+N_network: 1000        # Network size normalization factor
+entry_probability: 0.01 # Probability for new nodes
+edgebank_window: 3     # Days for EdgeBank recency window
+n_examples: 50000 #null       # Number of test examples (null = use all)
+seed: 42
+
+# Test data file (relative to dataset directory)
+test_data_file: tgbl-flight_test_ns_v2.pkl
+#test_data_file: tgbl-flight_val_ns_v2.pkl
+
+# Output directory
+output_dir: ${paths.output_root}/link_prediction

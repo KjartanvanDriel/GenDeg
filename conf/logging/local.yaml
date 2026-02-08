@@ -1,0 +1,20 @@
+# Local Logging Configuration (no wandb)
+backend: local
+
+wandb:
+  enabled: false
+  project_prefix: null
+  entity: null
+  log_model: false
+  log_gradients: false
+
+metrics:
+  - train_loss
+  - test_loss
+  - test_nf_loss
+  - test_pi_loss
+  - epoch
+
+console:
+  level: INFO
+  verbose_interval: 5
